@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Photo Gallery - TravelHub Travel Experiences">
+    <title>Gallery - Tour & Travel Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">TravelHub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Gallery Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Photo Gallery</h1>
+            <p style="font-size: 1.3rem; opacity: 0.95;">Explore stunning destinations through our travelers' eyes</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section">
+        <div class="container">
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                <button class="btn" style="background-color: var(--primary-color); color: white; border: none; cursor: pointer;" onclick="filterGallery('all')">All</button>
+                <button class="btn" style="background-color: #e2e8f0; color: var(--text-color); border: none; cursor: pointer;" onclick="filterGallery('mountains')">Mountains</button>
+                <button class="btn" style="background-color: #e2e8f0; color: var(--text-color); border: none; cursor: pointer;" onclick="filterGallery('beaches')">Beaches</button>
+                <button class="btn" style="background-color: #e2e8f0; color: var(--text-color); border: none; cursor: pointer;" onclick="filterGallery('cities')">Cities</button>
+                <button class="btn" style="background-color: #e2e8f0; color: var(--text-color); border: none; cursor: pointer;" onclick="filterGallery('deserts')">Deserts</button>
+                <button class="btn" style="background-color: #e2e8f0; color: var(--text-color); border: none; cursor: pointer;" onclick="filterGallery('culture')">Culture</button>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                <!-- Mountain Images -->
+                <div class="gallery-item" data-category="mountains" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop" alt="Swiss Alps" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Swiss Alps</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mountains" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8" alt="Himalayas" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Himalayas</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="mountains" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1464822759843-d8f9a8f2b01b?w=400&h=400&fit=crop" alt="Rocky Mountains" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Rocky Mountains</h4>
+                    </div>
+                </div>
+
+                <!-- Beach Images -->
+                <div class="gallery-item" data-category="beaches" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=400&h=400&fit=crop" alt="Maldives" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Maldives</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="beaches" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop" alt="Bali Beaches" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Bali Beaches</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="beaches" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=400&h=400&fit=crop" alt="Goa, India" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Goa, India</h4>
+                    </div>
+                </div>
+
+                <!-- City Images -->
+                <div class="gallery-item" data-category="cities" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400&h=400&fit=crop" alt="Paris, France" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Paris, France</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cities" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=400&fit=crop" alt="Tokyo, Japan" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Tokyo, Japan</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cities" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1529260830199-42c24126f198?w=400&h=400&fit=crop" alt="Rome, Italy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Rome, Italy</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="cities" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&h=400&fit=crop" alt="Dubai, UAE" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Dubai, UAE</h4>
+                    </div>
+                </div>
+
+                <!-- Desert Images -->
+                <div class="gallery-item" data-category="deserts" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400&h=400&fit=crop" alt="Sahara Desert" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Sahara Desert</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="deserts" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400&h=400&fit=crop&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8" alt="Thar Desert" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Thar Desert</h4>
+                    </div>
+                </div>
+
+                <!-- Culture Images -->
+                <div class="gallery-item" data-category="culture" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=400&h=400&fit=crop" alt="Taj Mahal" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Taj Mahal</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="culture" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=400&h=400&fit=crop" alt="Kyoto Temples" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Kyoto Temples</h4>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="culture" style="position: relative; overflow: hidden; border-radius: 15px; cursor: pointer; aspect-ratio: 1; transition: transform 0.3s ease;">
+                    <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=400&h=400&fit=crop" alt="Colosseum" style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                        <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">Colosseum</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TravelHub</h3>
+                    <p>Your trusted partner for unforgettable travel experiences. We make your dreams come true, one destination at a time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                        <a href="#" aria-label="YouTube">📺</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="packages.html">Packages</a>
+                    <a href="services.html">Services</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="blog.html">Blog</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Destinations</h3>
+                    <a href="packages.html">Europe</a>
+                    <a href="packages.html">Asia</a>
+                    <a href="packages.html">Africa</a>
+                    <a href="packages.html">Americas</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="faq.html">FAQ</a>
+                    <a href="terms.html">Terms & Conditions</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TravelHub. Made by Simran – BCA Student. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'All')) {
+                    btn.style.backgroundColor = 'var(--primary-color)';
+                    btn.style.color = 'white';
+                } else {
+                    btn.style.backgroundColor = '#e2e8f0';
+                    btn.style.color = 'var(--text-color)';
+                }
+            });
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Add hover effects and image loading
+        document.querySelectorAll('.gallery-item img').forEach(img => {
+            // Add loading state
+            img.style.opacity = '0';
+            img.style.transition = 'opacity 0.5s ease';
+            
+            // Handle image load
+            img.onload = function() {
+                this.style.opacity = '1';
+            };
+            
+            // Handle image error - fallback to gradient
+            img.onerror = function() {
+                const parent = this.closest('.gallery-item');
+                if (parent) {
+                    parent.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
+                    this.style.display = 'none';
+                    const title = parent.querySelector('h4')?.textContent || '';
+                    parent.innerHTML = `
+                        <div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 3rem; color: white;">
+                            ${getEmojiForTitle(title)}
+                        </div>
+                        <div style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; padding: 1.5rem 1rem 1rem; text-align: center;">
+                            <h4 style="margin: 0; font-size: 1.2rem; font-weight: 600;">${title}</h4>
+                        </div>
+                    `;
+                }
+            };
+        });
+        
+        function getEmojiForTitle(title) {
+            const emojiMap = {
+                'Swiss Alps': '🏔️',
+                'Himalayas': '🏔️',
+                'Rocky Mountains': '🏔️',
+                'Maldives': '🏝️',
+                'Bali Beaches': '🏝️',
+                'Goa, India': '🏝️',
+                'Paris, France': '🗼',
+                'Tokyo, Japan': '🌸',
+                'Rome, Italy': '🏛️',
+                'Dubai, UAE': '🏰',
+                'Sahara Desert': '🏜️',
+                'Thar Desert': '🏜️',
+                'Taj Mahal': '🕌',
+                'Kyoto Temples': '⛩️',
+                'Colosseum': '🏛️'
+            };
+            return emojiMap[title] || '🌍';
+        }
+    </script>
+</body>
+</html>
+
